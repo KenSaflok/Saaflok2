@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Managed IT Client Portal</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #ffffff;
+    --panel-alt: #e2e8f0;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --text: #0f172a;
+    --muted: #64748b;
+    --success: #15803d;
+    --danger: #b91c1c;
+    --border: #dbe4f0;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(180deg, #eaf2ff 0%, #f8fafc 100%);
+    color: var(--text);
+  }
+
+  header {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: white;
+    padding: 24px 20px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+  }
+
+  header h1,
+  header p {
+    margin: 0;
+  }
+
+  header p {
+    margin-top: 8px;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px 20px 48px;
+  }
+
+  .grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  }
+
+  .full {
+    grid-column: 1 / -1;
+  }
+
+  h2, h3 {
+    margin-top: 0;
+  }
+
+  .subtle {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .row > * {
+    flex: 1 1 180px;
+  }
+
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+
+  input:focus {
+    outline: 2px solid rgba(37, 99, 235, 0.2);
+    border-color: var(--primary);
+  }
+
+  button {
+    padding: 10px 14px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  button:hover { background: var(--primary-dark); }
+  button:active { transform: translateY(1px); }
+
+  button.secondary {
+    background: #e2e8f0;
+    color: var(--text);
+  }
+
+  button.secondary:hover {
+    background: #cbd5e1;
+  }
+
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .message {
+    min-height: 20px;
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .success { color: var(--success); }
+  .error { color: var(--danger); }
+
+  .hidden { display: none !important; }
+
+  ul {
+    padding-left: 18px;
+    margin: 12px 0 0;
+  }
+
+  li {
+    margin-bottom: 10px;
+  }
+
+  .device-item,
+  .history-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    background: #f8fafc;
+    margin-bottom: 10px;
+  }
+
+  .summary {
+    display: grid;
+    gap: 10px;
+  }
+
+  .summary-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--muted);
+  }
+
+  .summary-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 700;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .demo-note {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    color: #1e3a8a;
+  }
+
+  @media (max-width: 720px) {
+    .toolbar {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="container" style="padding:0 20px;">
+    <h1>Saaflok Managed IT Service Portal</h1>
+    <p>Secure company profile management, device tracking, and billing in one place.</p>
+  </div>
+</header>
+
+<main class="container">
+  <section id="loginCard" class="card full">
+    <div class="toolbar">
+      <div>
+        <h2>Company Login</h2>
+        <p class="subtle">Sign in to manage your company profile, supported devices, and service billing.</p>
+      </div>
+      <span class="badge">Portal Access</span>
+    </div>
+
+    <div class="demo-note">
+      Demo login: <strong>Company ID</strong> = <strong>COMP001</strong> · <strong>Password</strong> = <strong>temp123</strong>
+    </div>
+
+    <form id="loginForm">
+      <div class="row">
+        <div>
+          <label for="companyId">Company ID</label>
+          <input id="companyId" autocomplete="username" placeholder="COMP001" required>
+        </div>
+        <div>
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+        </div>
+      </div>
+      <div class="row">
+        <button type="submit">Login</button>
+      </div>
+      <p id="loginMsg" class="message"></p>
+    </form>
+  </section>
+
+  <section id="passwordCard" class="card full hidden">
+    <h2>Set Your New Password</h2>
+    <p class="subtle">First-time login detected. Create a stronger password before continuing.</p>
+    <form id="passwordForm" class="row">
+      <div>
+        <label for="newPassword">New Password</label>
+        <input id="newPassword" type="password" minlength="6" placeholder="At least 6 characters" required>
+      </div>
+      <div>
+        <label for="confirmPassword">Confirm Password</label>
+        <input id="confirmPassword" type="password" minlength="6" placeholder="Re-enter password" required>
+      </div>
+      <div style="align-self:end; flex:0 0 auto;">
+        <button type="submit">Save Password</button>
+      </div>
+    </form>
+    <p id="passwordMsg" class="message"></p>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="toolbar">
+      <div>
+        <h2 id="welcomeTitle">Welcome</h2>
+        <p class="subtle">Review your account details, manage devices, and confirm billing.</p>
+      </div>
+      <button id="logoutBtn" class="secondary" type="button">Logout</button>
+    </div>
+
+    <div class="grid">
+      <section id="profileCard" class="card">
+        <h3>Company Profile</h3>
+        <form id="profileForm">
+          <label for="address">Address</label>
+          <input id="address" placeholder="Company address">
+
+          <label for="phone">Phone</label>
+          <input id="phone" type="tel" placeholder="(555) 123-4567">
+
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="support@company.com">
+
+          <label for="payment">Payment Method</label>
+          <input id="payment" placeholder="Visa ending in 1234">
+
+          <button type="submit">Save Profile</button>
+          <p id="profileMsg" class="message"></p>
+        </form>
+      </section>
+
+      <section id="deviceCard" class="card">
+        <h3>Devices</h3>
+        <form id="deviceForm" class="row">
+          <div>
+            <label for="deviceName">Device Name</label>
+            <input id="deviceName" placeholder="Workstation-01" required>
+          </div>
+          <div style="align-self:end; flex:0 0 auto;">
+            <button type="submit">Add Device</button>
+          </div>
+        </form>
+        <div id="deviceList"></div>
+        <p id="deviceMsg" class="message"></p>
+      </section>
+
+      <section id="billingCard" class="card">
+        <h3>Billing</h3>
+        <p class="subtle">Managed support is billed at <strong>$50 per device</strong>.</p>
+        <div class="summary">
+          <div class="summary-line"><span>Managed devices</span><span id="deviceCount">0</span></div>
+          <div class="summary-line"><span>Rate</span><span>$50/device</span></div>
+          <div class="summary-total"><span>Total</span><span id="price">$0</span></div>
+        </div>
+        <div style="margin-top:16px;" class="row">
+          <button id="payBtn" type="button">Confirm &amp; Pay</button>
+        </div>
+        <p id="billingMsg" class="message"></p>
+      </section>
+
+      <section class="card full">
+        <h3>Payment History</h3>
+        <div id="historyList" class="subtle">No payments recorded yet.</div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<script>
+const STORAGE_KEY = "saaflok-managed-it-portal";
+const RATE_PER_DEVICE = 50;
+
+const defaultState = {
+  companies: {
+    COMP001: {
+      companyName: "Saaflok Demo Co.",
+      password: "temp123",
+      firstLogin: true,
+      profile: {
+        address: "",
+        phone: "",
+        email: "",
+        payment: ""
+      },
+      devices: [],
+      billingHistory: []
+    }
+  }
+};
+
+let portalState = loadState();
+let currentCompanyId = null;
+
+const loginCard = document.getElementById("loginCard");
+const passwordCard = document.getElementById("passwordCard");
+const dashboard = document.getElementById("dashboard");
+
+document.getElementById("loginForm").addEventListener("submit", handleLogin);
+document.getElementById("passwordForm").addEventListener("submit", handlePasswordChange);
+document.getElementById("profileForm").addEventListener("submit", saveProfile);
+document.getElementById("deviceForm").addEventListener("submit", addDevice);
+document.getElementById("payBtn").addEventListener("click", confirmPayment);
+document.getElementById("logoutBtn").addEventListener("click", logout);
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultState));
+      return cloneData(defaultState);
+    }
+
+    const parsed = JSON.parse(saved);
+    return {
+      companies: {
+        ...cloneData(defaultState).companies,
+        ...parsed.companies
+      }
+    };
+  } catch (error) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultState));
+    return cloneData(defaultState);
+  }
+}
+
+function cloneData(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+function persistState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(portalState));
+}
+
+function getCurrentCompany() {
+  return currentCompanyId ? portalState.companies[currentCompanyId] : null;
+}
+
+function setMessage(id, text, type = "") {
+  const element = document.getElementById(id);
+  element.textContent = text;
+  element.className = `message ${type}`.trim();
+}
+
+function handleLogin(event) {
+  event.preventDefault();
+  const id = document.getElementById("companyId").value.trim().toUpperCase();
+  const password = document.getElementById("password").value;
+  const company = portalState.companies[id];
+
+  if (!company || company.password !== password) {
+    setMessage("loginMsg", "Invalid company ID or password.", "error");
+    return;
+  }
+
+  currentCompanyId = id;
+  setMessage("loginMsg", "");
+
+  if (company.firstLogin) {
+    loginCard.classList.add("hidden");
+    passwordCard.classList.remove("hidden");
+    dashboard.classList.add("hidden");
+    setMessage("passwordMsg", "Please set a new password to continue.");
+    return;
+  }
+
+  showDashboard();
+}
+
+function handlePasswordChange(event) {
+  event.preventDefault();
+  const company = getCurrentCompany();
+  if (!company) {
+    setMessage("passwordMsg", "Please log in again.", "error");
+    return;
+  }
+
+  const newPassword = document.getElementById("newPassword").value.trim();
+  const confirmPassword = document.getElementById("confirmPassword").value.trim();
+
+  if (newPassword.length < 6) {
+    setMessage("passwordMsg", "Password must be at least 6 characters.", "error");
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    setMessage("passwordMsg", "Passwords do not match.", "error");
+    return;
+  }
+
+  company.password = newPassword;
+  company.firstLogin = false;
+  persistState();
+  document.getElementById("passwordForm").reset();
+  setMessage("passwordMsg", "Password updated successfully.", "success");
+  showDashboard();
+}
+
+function showDashboard() {
+  const company = getCurrentCompany();
+  if (!company) {
+    return;
+  }
+
+  loginCard.classList.add("hidden");
+  passwordCard.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+
+  document.getElementById("welcomeTitle").textContent = `Welcome, ${company.companyName || currentCompanyId}`;
+  document.getElementById("address").value = company.profile?.address || "";
+  document.getElementById("phone").value = company.profile?.phone || "";
+  document.getElementById("email").value = company.profile?.email || "";
+  document.getElementById("payment").value = company.profile?.payment || "";
+  renderDevices();
+  renderBilling();
+  renderHistory();
+}
+
+function saveProfile(event) {
+  event.preventDefault();
+  const company = getCurrentCompany();
+  if (!company) {
+    setMessage("profileMsg", "Please log in first.", "error");
+    return;
+  }
+
+  const email = document.getElementById("email").value.trim();
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    setMessage("profileMsg", "Enter a valid email address.", "error");
+    return;
+  }
+
+  company.profile = {
+    address: document.getElementById("address").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    email,
+    payment: document.getElementById("payment").value.trim()
+  };
+
+  persistState();
+  setMessage("profileMsg", "Profile saved successfully.", "success");
+}
+
+function addDevice(event) {
+  event.preventDefault();
+  const company = getCurrentCompany();
+  if (!company) {
+    setMessage("deviceMsg", "Please log in first.", "error");
+    return;
+  }
+
+  const deviceName = document.getElementById("deviceName").value.trim();
+  if (!deviceName) {
+    setMessage("deviceMsg", "Enter a device name before adding it.", "error");
+    return;
+  }
+
+  company.devices.push({
+    name: deviceName,
+    addedAt: new Date().toISOString()
+  });
+  persistState();
+  document.getElementById("deviceForm").reset();
+  setMessage("deviceMsg", `Added ${deviceName}.`, "success");
+  renderDevices();
+  renderBilling();
+}
+
+function removeDevice(index) {
+  const company = getCurrentCompany();
+  if (!company) {
+    return;
+  }
+
+  const removed = company.devices.splice(index, 1);
+  persistState();
+  setMessage("deviceMsg", removed[0] ? `Removed ${removed[0].name}.` : "Device removed.", "success");
+  renderDevices();
+  renderBilling();
+}
+
+function renderDevices() {
+  const company = getCurrentCompany();
+  const list = document.getElementById("deviceList");
+  list.innerHTML = "";
+
+  if (!company || company.devices.length === 0) {
+    list.innerHTML = '<p class="subtle">No managed devices added yet.</p>';
+    return;
+  }
+
+  company.devices.forEach((device, index) => {
+    const item = document.createElement("div");
+    item.className = "device-item";
+    item.innerHTML = `
+      <div>
+        <strong>${escapeHtml(device.name)}</strong><br>
+        <span class="subtle">Added ${new Date(device.addedAt).toLocaleString()}</span>
+      </div>
+      <button type="button" class="secondary">Remove</button>
+    `;
+    item.querySelector("button").addEventListener("click", () => removeDevice(index));
+    list.appendChild(item);
+  });
+}
+
+function renderBilling() {
+  const company = getCurrentCompany();
+  const deviceCount = company?.devices.length || 0;
+  const total = deviceCount * RATE_PER_DEVICE;
+
+  document.getElementById("deviceCount").textContent = String(deviceCount);
+  document.getElementById("price").textContent = `$${total.toLocaleString()}`;
+}
+
+function confirmPayment() {
+  const company = getCurrentCompany();
+  if (!company) {
+    setMessage("billingMsg", "Please log in first.", "error");
+    return;
+  }
+
+  if (company.devices.length === 0) {
+    setMessage("billingMsg", "Add at least one device before confirming payment.", "error");
+    return;
+  }
+
+  const total = company.devices.length * RATE_PER_DEVICE;
+  company.billingHistory.unshift({
+    total,
+    deviceCount: company.devices.length,
+    timestamp: new Date().toISOString()
+  });
+  persistState();
+  renderHistory();
+  setMessage("billingMsg", `Payment recorded for $${total.toLocaleString()}. Confirmation ready for ${company.profile?.email || "your account"}.`, "success");
+}
+
+function renderHistory() {
+  const company = getCurrentCompany();
+  const historyList = document.getElementById("historyList");
+
+  if (!company || company.billingHistory.length === 0) {
+    historyList.innerHTML = "No payments recorded yet.";
+    return;
+  }
+
+  historyList.innerHTML = "";
+  company.billingHistory.forEach((entry) => {
+    const item = document.createElement("div");
+    item.className = "history-item";
+    item.innerHTML = `
+      <div>
+        <strong>$${entry.total.toLocaleString()}</strong><br>
+        <span class="subtle">${entry.deviceCount} devices · ${new Date(entry.timestamp).toLocaleString()}</span>
+      </div>
+      <span class="badge">Paid</span>
+    `;
+    historyList.appendChild(item);
+  });
+}
+
+function logout() {
+  currentCompanyId = null;
+  document.getElementById("loginForm").reset();
+  document.getElementById("passwordForm").reset();
+  document.getElementById("deviceForm").reset();
+  setMessage("loginMsg", "Signed out.", "success");
+  setMessage("passwordMsg", "");
+  setMessage("profileMsg", "");
+  setMessage("deviceMsg", "");
+  setMessage("billingMsg", "");
+  dashboard.classList.add("hidden");
+  passwordCard.classList.add("hidden");
+  loginCard.classList.remove("hidden");
+}
+
+function escapeHtml(value) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+</script>
+
+</body>
+</html>
